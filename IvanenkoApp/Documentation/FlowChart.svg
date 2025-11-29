@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1400" width="800" height="1400">
+  <defs>
+    <style>
+      .title { font: bold 18px Arial; fill: #2C3E50; }
+      .subtitle { font: 14px Arial; fill: #7F8C8D; }
+      .block-text { font: 12px Arial; fill: #2C3E50; text-anchor: middle; }
+      .block-text-small { font: 10px Arial; fill: #2C3E50; text-anchor: middle; }
+      .comment { font: italic 10px Arial; fill: #7F8C8D; }
+      .arrow { stroke: #2C3E50; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .block { fill: white; stroke: #2C3E50; stroke-width: 2; }
+      .terminal { fill: #E8F5E9; stroke: #27AE60; stroke-width: 2; }
+      .process { fill: #E3F2FD; stroke: #2196F3; stroke-width: 2; }
+      .decision { fill: #FFF3E0; stroke: #FF9800; stroke-width: 2; }
+      .data { fill: #F3E5F5; stroke: #9C27B0; stroke-width: 2; }
+      .predefined { fill: #ECEFF1; stroke: #607D8B; stroke-width: 2; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#2C3E50"/>
+    </marker>
+  </defs>
+  
+  <!-- Заголовок -->
+  <text x="400" y="30" class="title" text-anchor="middle">БЛОК-СХЕМА АЛГОРИТМА РАБОТЫ ПРИЛОЖЕНИЯ</text>
+  <text x="400" y="50" class="subtitle" text-anchor="middle">ООО «Обувь» - Информационная система управления продажами</text>
+  <text x="400" y="70" class="subtitle" text-anchor="middle">Согласно ГОСТ 19.701-90</text>
+  
+  <!-- Легенда -->
+  <rect x="600" y="90" width="180" height="200" fill="#F5F5F5" stroke="#BDBDBD" rx="5"/>
+  <text x="690" y="110" class="block-text" style="font-weight: bold;">Легенда:</text>
+  
+  <!-- Терминатор -->
+  <rect x="620" y="125" width="60" height="25" rx="12" class="terminal"/>
+  <text x="750" y="142" class="block-text-small" text-anchor="start">Терминатор</text>
+  
+  <!-- Процесс -->
+  <rect x="620" y="160" width="60" height="25" class="process"/>
+  <text x="750" y="177" class="block-text-small" text-anchor="start">Процесс</text>
+  
+  <!-- Решение -->
+  <polygon points="650,195 680,220 650,245 620,220" class="decision"/>
+  <text x="750" y="225" class="block-text-small" text-anchor="start">Решение</text>
+  
+  <!-- Данные -->
+  <polygon points="630,260 680,260 670,285 620,285" class="data"/>
+  <text x="750" y="277" class="block-text-small" text-anchor="start">Ввод/Вывод</text>
+
+  <!-- 1. НАЧАЛО (Терминатор - скругленный прямоугольник) -->
+  <rect x="300" y="100" width="200" height="50" rx="25" class="terminal"/>
+  <text x="400" y="130" class="block-text">НАЧАЛО</text>
+  
+  <!-- Стрелка 1 -->
+  <line x1="400" y1="150" x2="400" y2="180" class="arrow"/>
+  
+  <!-- 2. Инициализация БД (Процесс) -->
+  <rect x="280" y="180" width="240" height="50" class="process"/>
+  <text x="400" y="200" class="block-text">Инициализация</text>
+  <text x="400" y="215" class="block-text">базы данных</text>
+  
+  <!-- Стрелка 2 -->
+  <line x1="400" y1="230" x2="400" y2="260" class="arrow"/>
+  
+  <!-- 3. Отображение окна авторизации (Процесс) -->
+  <rect x="280" y="260" width="240" height="50" class="process"/>
+  <text x="400" y="280" class="block-text">Отображение окна</text>
+  <text x="400" y="295" class="block-text">авторизации</text>
+  
+  <!-- Стрелка 3 -->
+  <line x1="400" y1="310" x2="400" y2="340" class="arrow"/>
+  
+  <!-- 4. Ввод данных (Параллелограмм - ввод/вывод) -->
+  <polygon points="290,340 530,340 510,390 270,390" class="data"/>
+  <text x="400" y="360" class="block-text">Ввод логина и пароля</text>
+  <text x="400" y="375" class="block-text">или выбор "Гость"</text>
+  
+  <!-- Стрелка 4 -->
+  <line x1="400" y1="390" x2="400" y2="420" class="arrow"/>
+  
+  <!-- 5. Проверка: Гость? (Ромб - решение) -->
+  <polygon points="400,420 500,470 400,520 300,470" class="decision"/>
+  <text x="400" y="465" class="block-text">Гость?</text>
+  <text x="400" y="480" class="block-text-small"></text>
+  
+  <!-- Ветка ДА (гость) - вправо -->
+  <line x1="500" y1="470" x2="580" y2="470" class="arrow"/>
+  <text x="530" y="460" class="block-text-small">Да</text>
+  
+  <!-- 5a. Создание гостевого пользователя -->
+  <rect x="580" y="445" width="160" height="50" class="process"/>
+  <text x="660" y="465" class="block-text">Создание гостевой</text>
+  <text x="660" y="480" class="block-text">сессии</text>
+  
+  <!-- Стрелка от гостя вниз к главному окну -->
+  <line x1="660" y1="495" x2="660" y2="760" stroke="#2C3E50" stroke-width="2" fill="none"/>
+  <line x1="660" y1="760" x2="520" y2="760" class="arrow"/>
+  
+  <!-- Ветка НЕТ (авторизация) - вниз -->
+  <line x1="400" y1="520" x2="400" y2="550" class="arrow"/>
+  <text x="420" y="540" class="block-text-small">Нет</text>
+  
+  <!-- 6. Проверка данных в БД (Процесс) -->
+  <rect x="280" y="550" width="240" height="50" class="process"/>
+  <text x="400" y="570" class="block-text">Проверка учетных данных</text>
+  <text x="400" y="585" class="block-text">в базе данных</text>
+  
+  <!-- Стрелка 6 -->
+  <line x1="400" y1="600" x2="400" y2="630" class="arrow"/>
+  
+  <!-- 7. Данные верны? (Ромб - решение) -->
+  <polygon points="400,630 500,680 400,730 300,680" class="decision"/>
+  <text x="400" y="675" class="block-text">Данные</text>
+  <text x="400" y="690" class="block-text">верны?</text>
+  
+  <!-- Ветка НЕТ (ошибка) - влево -->
+  <line x1="300" y1="680" x2="200" y2="680" stroke="#2C3E50" stroke-width="2" fill="none"/>
+  <text x="250" y="670" class="block-text-small">Нет</text>
+  
+  <!-- 7a. Сообщение об ошибке -->
+  <polygon points="80,655 220,655 200,705 60,705" class="data"/>
+  <text x="140" y="675" class="block-text">Вывод сообщения</text>
+  <text x="140" y="690" class="block-text">об ошибке</text>
+  
+  <!-- Стрелка назад к вводу данных -->
+  <line x1="140" y1="655" x2="140" y2="365" stroke="#2C3E50" stroke-width="2" fill="none"/>
+  <line x1="140" y1="365" x2="270" y2="365" class="arrow"/>
+  
+  <!-- Ветка ДА (успех) - вниз -->
+  <line x1="400" y1="730" x2="400" y2="760" class="arrow"/>
+  <text x="420" y="750" class="block-text-small">Да</text>
+  
+  <!-- 8. Открытие главного окна (Процесс) -->
+  <rect x="280" y="760" width="240" height="50" class="process"/>
+  <text x="400" y="780" class="block-text">Открытие главного окна</text>
+  <text x="400" y="795" class="block-text">(Каталог товаров)</text>
+  
+  <!-- Стрелка 8 -->
+  <line x1="400" y1="810" x2="400" y2="840" class="arrow"/>
+  
+  <!-- 9. Загрузка товаров из БД (Процесс) -->
+  <rect x="280" y="840" width="240" height="50" class="process"/>
+  <text x="400" y="860" class="block-text">Загрузка товаров</text>
+  <text x="400" y="875" class="block-text">из базы данных</text>
+  
+  <!-- Стрелка 9 -->
+  <line x1="400" y1="890" x2="400" y2="920" class="arrow"/>
+  
+  <!-- 10. Отображение каталога (Вывод) -->
+  <polygon points="290,920 530,920 510,970 270,970" class="data"/>
+  <text x="400" y="940" class="block-text">Отображение каталога</text>
+  <text x="400" y="955" class="block-text">товаров</text>
+  
+  <!-- Стрелка 10 -->
+  <line x1="400" y1="970" x2="400" y2="1000" class="arrow"/>
+  
+  <!-- 11. Ожидание действий пользователя (Процесс) -->
+  <rect x="280" y="1000" width="240" height="50" class="process"/>
+  <text x="400" y="1020" class="block-text">Ожидание действий</text>
+  <text x="400" y="1035" class="block-text">пользователя</text>
+  
+  <!-- Стрелка 11 -->
+  <line x1="400" y1="1050" x2="400" y2="1080" class="arrow"/>
+  
+  <!-- 12. Выход? (Ромб - решение) -->
+  <polygon points="400,1080 500,1130 400,1180 300,1130" class="decision"/>
+  <text x="400" y="1125" class="block-text">Выход?</text>
+  
+  <!-- Ветка НЕТ (фильтры/поиск) - влево и вверх -->
+  <line x1="300" y1="1130" x2="180" y2="1130" stroke="#2C3E50" stroke-width="2" fill="none"/>
+  <text x="240" y="1120" class="block-text-small">Нет</text>
+  
+  <!-- 12a. Обработка фильтров/поиска -->
+  <rect x="60" y="1105" width="160" height="50" class="process"/>
+  <text x="140" y="1125" class="block-text">Обработка</text>
+  <text x="140" y="1140" class="block-text">фильтров/поиска</text>
+  
+  <!-- Стрелка назад к отображению каталога -->
+  <line x1="140" y1="1105" x2="140" y2="945" stroke="#2C3E50" stroke-width="2" fill="none"/>
+  <line x1="140" y1="945" x2="270" y2="945" class="arrow"/>
+  
+  <!-- Ветка ДА (выход) - вниз -->
+  <line x1="400" y1="1180" x2="400" y2="1210" class="arrow"/>
+  <text x="420" y="1200" class="block-text-small">Да</text>
+  
+  <!-- 13. Выход из системы? (Ромб - решение) -->
+  <polygon points="400,1210 500,1260 400,1310 300,1260" class="decision"/>
+  <text x="400" y="1255" class="block-text">Выход в</text>
+  <text x="400" y="1270" class="block-text">авторизацию?</text>
+  
+  <!-- Ветка ДА (возврат к авторизации) - влево -->
+  <line x1="300" y1="1260" x2="60" y2="1260" stroke="#2C3E50" stroke-width="2" fill="none"/>
+  <text x="180" y="1250" class="block-text-small">Да</text>
+  <line x1="60" y1="1260" x2="60" y2="285" stroke="#2C3E50" stroke-width="2" fill="none"/>
+  <line x1="60" y1="285" x2="280" y2="285" class="arrow"/>
+  
+  <!-- Ветка НЕТ (закрытие) - вниз -->
+  <line x1="400" y1="1310" x2="400" y2="1340" class="arrow"/>
+  <text x="420" y="1330" class="block-text-small">Нет</text>
+  
+  <!-- 14. КОНЕЦ (Терминатор) -->
+  <rect x="300" y="1340" width="200" height="50" rx="25" class="terminal"/>
+  <text x="400" y="1370" class="block-text">КОНЕЦ</text>
+  
+  <!-- Подпись -->
+  <text x="400" y="1420" class="comment" text-anchor="middle">Разработано согласно ГОСТ 19.701-90 «Схемы алгоритмов, программ, данных и систем»</text>
+</svg>
+

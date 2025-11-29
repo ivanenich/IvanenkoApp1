@@ -1,0 +1,182 @@
+<Window x:Class="Lope.Views.EditProductWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Редактирование товара" 
+        Height="750" 
+        Width="600"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource BackgroundBrush}"
+        ResizeMode="NoResize">
+    
+    <Grid Margin="25">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        <!-- Заголовок -->
+        <TextBlock x:Name="titleText"
+                   Grid.Row="0" 
+                   Text="Новый товар" 
+                   Style="{StaticResource HeaderStyle}"
+                   Margin="0,0,0,15"/>
+        
+        <!-- Форма -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="180"/>
+                </Grid.ColumnDefinitions>
+                
+                <!-- Левая колонка - поля -->
+                <StackPanel Grid.Column="0" Margin="0,0,20,0">
+                    <TextBlock Text="Наименование *" Style="{StaticResource LabelStyle}"/>
+                    <TextBox x:Name="nameTextBox" 
+                             Style="{StaticResource ModernTextBoxStyle}" 
+                             Margin="0,0,0,12"/>
+                    
+                    <TextBlock Text="Категория *" Style="{StaticResource LabelStyle}"/>
+                    <TextBox x:Name="categoryTextBox" 
+                             Style="{StaticResource ModernTextBoxStyle}" 
+                             Margin="0,0,0,12"/>
+                    
+                    <TextBlock Text="Описание" Style="{StaticResource LabelStyle}"/>
+                    <TextBox x:Name="descriptionTextBox" 
+                             Style="{StaticResource ModernTextBoxStyle}" 
+                             TextWrapping="Wrap"
+                             AcceptsReturn="True"
+                             Height="70"
+                             Margin="0,0,0,12"/>
+                    
+                    <TextBlock Text="Производитель *" Style="{StaticResource LabelStyle}"/>
+                    <TextBox x:Name="manufacturerTextBox" 
+                             Style="{StaticResource ModernTextBoxStyle}" 
+                             Margin="0,0,0,12"/>
+                    
+                    <TextBlock Text="Поставщик" Style="{StaticResource LabelStyle}"/>
+                    <TextBox x:Name="supplierTextBox" 
+                             Style="{StaticResource ModernTextBoxStyle}" 
+                             Margin="0,0,0,12"/>
+                    
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Цена *" Style="{StaticResource LabelStyle}"/>
+                            <TextBox x:Name="priceTextBox" 
+                                     Style="{StaticResource ModernTextBoxStyle}"/>
+                        </StackPanel>
+                        
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Скидка (%)" Style="{StaticResource LabelStyle}"/>
+                            <TextBox x:Name="discountTextBox" 
+                                     Style="{StaticResource ModernTextBoxStyle}"
+                                     Text="0"/>
+                        </StackPanel>
+                    </Grid>
+                    
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Количество на складе *" Style="{StaticResource LabelStyle}"/>
+                            <TextBox x:Name="stockTextBox" 
+                                     Style="{StaticResource ModernTextBoxStyle}"/>
+                        </StackPanel>
+                        
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Единица измерения" Style="{StaticResource LabelStyle}"/>
+                            <TextBox x:Name="unitTextBox" 
+                                     Style="{StaticResource ModernTextBoxStyle}"
+                                     Text="пар"/>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+                
+                <!-- Правая колонка - изображение -->
+                <StackPanel Grid.Column="1">
+                    <TextBlock Text="Изображение" Style="{StaticResource LabelStyle}"/>
+                    
+                    <!-- Превью изображения -->
+                    <Border Background="{StaticResource BackgroundBrush}"
+                            CornerRadius="8"
+                            Height="160"
+                            Margin="0,0,0,10">
+                        <Grid>
+                            <TextBlock x:Name="noImageText"
+                                       Text="👟"
+                                       FontSize="50"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       Opacity="0.4"/>
+                            <Image x:Name="productImage"
+                                   Stretch="Uniform"
+                                   Margin="5"/>
+                        </Grid>
+                    </Border>
+                    
+                    <!-- Кнопки для изображения -->
+                    <Button Content="📁 Выбрать файл"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Padding="10,8"
+                            Margin="0,0,0,8"
+                            Click="SelectImage_Click"/>
+                    
+                    <Button x:Name="removeImageButton"
+                            Content="🗑️ Удалить"
+                            Background="{StaticResource ErrorBrush}"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Padding="10,8"
+                            Cursor="Hand"
+                            Visibility="Collapsed"
+                            Click="RemoveImage_Click">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="{TemplateBinding Background}"
+                                        CornerRadius="6"
+                                        Padding="{TemplateBinding Padding}">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                    
+                    <!-- Путь к файлу -->
+                    <TextBlock x:Name="imagePathText"
+                               Text="Файл не выбран"
+                               Foreground="{StaticResource TextSecondaryBrush}"
+                               FontSize="10"
+                               TextWrapping="Wrap"
+                               Margin="0,10,0,0"/>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+        
+        <!-- Кнопки -->
+        <StackPanel Grid.Row="2" 
+                    Orientation="Horizontal" 
+                    HorizontalAlignment="Right"
+                    Margin="0,20,0,0">
+            <Button Content="Отмена" 
+                    Style="{StaticResource SecondaryButtonStyle}"
+                    Padding="25,12"
+                    Margin="0,0,10,0"
+                    Click="Cancel_Click"/>
+            <Button Content="Сохранить" 
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    Padding="25,12"
+                    Click="Save_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

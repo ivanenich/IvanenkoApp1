@@ -1,0 +1,84 @@
+<Window x:Class="Lope.Views.ManageUsersWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Управление пользователями" 
+        Height="600" 
+        Width="900"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource BackgroundBrush}">
+    
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <!-- Заголовок -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,20">
+            <TextBlock Text="👥 Управление пользователями" 
+                       Style="{StaticResource HeaderStyle}"/>
+            <TextBlock x:Name="userInfoText"
+                       Text="" 
+                       Foreground="{StaticResource TextSecondaryBrush}"
+                       VerticalAlignment="Center"
+                       Margin="20,0,0,0"/>
+        </StackPanel>
+        
+        <!-- Панель инструментов -->
+        <StackPanel Grid.Row="1" 
+                    Orientation="Horizontal" 
+                    Margin="0,0,0,15">
+            <Button Content="➕ Добавить пользователя" 
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    Padding="15,10"
+                    Margin="0,0,10,0"
+                    Click="AddUser_Click"/>
+            <Button Content="✏️ Редактировать" 
+                    Style="{StaticResource SecondaryButtonStyle}"
+                    Padding="15,10"
+                    Margin="0,0,10,0"
+                    Click="EditUser_Click"/>
+            <Button Content="🗑️ Удалить" 
+                    Background="#E74C3C"
+                    Foreground="White"
+                    BorderThickness="0"
+                    Padding="15,10"
+                    Cursor="Hand"
+                    Click="DeleteUser_Click"/>
+        </StackPanel>
+        
+        <!-- Таблица пользователей -->
+        <Border Grid.Row="2" 
+                Background="White" 
+                CornerRadius="10" 
+                Padding="10">
+            <DataGrid x:Name="usersDataGrid"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      SelectionMode="Single"
+                      BorderThickness="0"
+                      Background="Transparent"
+                      GridLinesVisibility="Horizontal"
+                      HeadersVisibility="Column">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                    <DataGridTextColumn Header="Логин" Binding="{Binding Login}" Width="150"/>
+                    <DataGridTextColumn Header="ФИО" Binding="{Binding FullName}" Width="250"/>
+                    <DataGridTemplateColumn Header="Роль" Width="150">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock>
+                                    <TextBlock.Text>
+                                        <Binding Path="Role" Converter="{StaticResource RoleToStringConverter}"/>
+                                    </TextBlock.Text>
+                                </TextBlock>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</Window>
+

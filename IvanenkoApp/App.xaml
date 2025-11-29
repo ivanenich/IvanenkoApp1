@@ -1,0 +1,27 @@
+<Application x:Class="Lope.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:converters="clr-namespace:Lope.Converters"
+             StartupUri="Views/LoginWindow.xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/Styles/Colors.xaml"/>
+                <ResourceDictionary Source="Resources/Styles/Controls.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            
+            <!-- Конвертеры -->
+            <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+            <converters:StockBackgroundConverter x:Key="StockBackgroundConverter"/>
+            <converters:StockForegroundConverter x:Key="StockForegroundConverter"/>
+            <converters:ProductCardBackgroundConverter x:Key="ProductCardBackgroundConverter"/>
+            <converters:ProductCardTextColorConverter x:Key="ProductCardTextColorConverter"/>
+            <converters:ProductCardSecondaryTextColorConverter x:Key="ProductCardSecondaryTextColorConverter"/>
+            <converters:OriginalPriceColorConverter x:Key="OriginalPriceColorConverter"/>
+            <converters:ProductToSelfConverter x:Key="ProductToSelfConverter"/>
+            <converters:RoleToStringConverter x:Key="RoleToStringConverter"/>
+            <converters:ImagePathConverter x:Key="ImagePathConverter"/>
+            <converters:ImagePlaceholderVisibilityConverter x:Key="ImagePlaceholderVisibilityConverter"/>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
